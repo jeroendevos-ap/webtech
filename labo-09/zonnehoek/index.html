@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo 9 - Dierenasiel Zonnehoek: veelgestelde vragen</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <!-- Do not change this file. Write your CSS in css/stijl.css. There is no JavaScript on this page.
+       The menu is a popover (8.8, 8.9): on a narrow screen the button opens it as a panel under the bar,
+       from 48rem the button disappears and the navigation is a plain row. The questions are details elements
+       with a shared name, so only one is open at a time; the second one starts open. The arrow in front of a
+       question is a pseudo-element that turns when the question opens (8.6). Three screenshots: 1280 px wide;
+       400 px wide with the menu closed; 400 px wide with the menu open. -->
+  <header class="balk">
+    <p class="naam">Dierenasiel Zonnehoek</p>
+    <button class="menu-knop" type="button" popovertarget="menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+      Menu
+    </button>
+    <nav id="menu" popover>
+      <ul>
+        <li><a href="#dieren">Onze dieren</a></li>
+        <li><a href="#adoptie">Adoptie</a></li>
+        <li><a href="#vrijwilligers">Vrijwilligers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Veelgestelde vragen</h1>
+    <p class="lead">Alles wat bezoekers ons het vaakst vragen, op één pagina. Staat je vraag er niet bij? Bel ons tijdens de openingsuren.</p>
+    <details name="vragen">
+      <summary>Kan ik een dier komen bezoeken?</summary>
+      <p>Ja. Het asiel is elke namiddag open van 14 tot 17 uur, behalve op maandag. Je hoeft geen afspraak te maken; voor een eerste kennismaking met een hond vragen we wel om het even te melden aan het onthaal.</p>
+    </details>
+    <details name="vragen" open>
+      <summary>Wat kost een adoptie?</summary>
+      <p>Voor een hond betaal je 250 euro, voor een kat 150 euro en voor een konijn 60 euro. In die prijs zitten de chip, de inentingen en de sterilisatie of castratie. Je krijgt het paspoort van het dier mee.</p>
+    </details>
+    <details name="vragen">
+      <summary>Mag ik een dier terugbrengen als het niet klikt?</summary>
+      <p>Dat mag altijd, zonder uitleg. We vragen alleen om eerst te bellen, zodat er plaats is. De adoptiebijdrage krijg je niet terug, maar je kan ze laten staan voor een volgende adoptie.</p>
+    </details>
+    <details name="vragen">
+      <summary>Hoe word ik vrijwilliger?</summary>
+      <p>Je komt op een zaterdagvoormiddag een halve dag meelopen. Daarna kies je een vaste shift: honden uitlaten, katten verzorgen of het onthaal. Je moet minstens zestien zijn.</p>
+    </details>
+  </main>
+  <footer id="contact">
+    <p>Dierenasiel Zonnehoek · Boomsesteenweg, Wilrijk · 03 000 00 00</p>
+  </footer>
+</body>
+</html>

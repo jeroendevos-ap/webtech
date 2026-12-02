@@ -1,0 +1,71 @@
+/* stijl.css - labo 9, strepen (reset.css is linked before this file) */
+
+/* === tokens: a picture has no roles, so name each token after its colour === */
+:root {
+  --creme: hsl(42 70% 93%);
+  --inkt: hsl(45 20% 15%);
+  --marine: hsl(225 90% 32%);
+  --geel: hsl(47 100% 50%);
+  --zand: hsl(36 60% 88%);
+  --rood: hsl(2 100% 61%);
+  --blauw: hsl(224 80% 47%);
+  --hemel: hsl(225 82% 57%);
+  --wit: hsl(48 100% 98%);
+  --zwart: hsl(0 0% 0%);
+}
+
+/* === the canvas: four columns that fill the window (4.5) === */
+.doek {
+  display: grid;
+  grid-template-columns: 10% 24% 6% 1fr;
+  min-height: 100svh;
+}
+
+/* === column 1: six dashes (8.3), bands and a corner (8.7) === */
+.rand {
+  display: grid;
+  grid-template-rows: 1fr 7.5rem 18rem;
+}
+
+.snippers {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--creme);
+}
+
+.snippers span {
+  width: 4.5rem;
+  height: 1rem;
+  background-color: var(--inkt);
+}
+
+.snippers span:nth-child(1) { transform: rotate(-50deg); }
+.snippers span:nth-child(2) { transform: rotate(0deg); }
+.snippers span:nth-child(3) { transform: rotate(55deg); }
+.snippers span:nth-child(4) { transform: rotate(-30deg); }
+.snippers span:nth-child(5) { transform: rotate(65deg); }
+.snippers span:nth-child(6) { transform: rotate(-20deg); }
+
+.banden {
+  background-image: repeating-linear-gradient(var(--marine) 0 2.5rem, var(--creme) 2.5rem 5rem);
+}
+
+.hoek {
+  background-image: repeating-linear-gradient(135deg, var(--geel) 0 6rem, var(--zand) 6rem 9rem);
+}
+
+/* === column 2 to 4: one repeating gradient each (8.7) === */
+.breed {
+  background-image: repeating-linear-gradient(135deg, var(--rood) 0 6rem, var(--blauw) 6rem 12rem);
+}
+
+.blokken {
+  background-image: repeating-linear-gradient(var(--zwart) 0 3.5rem, var(--wit) 3.5rem 7rem);
+}
+
+.fijn {
+  background-image: repeating-linear-gradient(135deg, var(--hemel) 0 3rem, var(--wit) 3rem 6rem);
+}

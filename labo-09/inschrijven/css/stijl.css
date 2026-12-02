@@ -1,0 +1,206 @@
+/* stijl.css - labo 9, inschrijven: THIS FILE IS LOCKED. You write the form in index.html.
+   reset.css and fonts.css are linked before this file.
+   Read it once: it shows what 9.6 and 9.7 look like in a real stylesheet. */
+
+/* === tokens === */
+:root {
+  --color-surface: hsl(210 20% 97%);
+  --color-ink: hsl(215 30% 14%);
+  --color-muted: hsl(215 10% 42%);
+  --color-accent: hsl(215 70% 40%);
+  --color-accent-donker: hsl(215 70% 30%);
+  --color-line: hsl(210 15% 70%);
+  --color-fout: hsl(0 70% 40%);
+
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --radius: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  accent-color: var(--color-accent);      /* checkboxes and radio buttons in the house colour (9.7) */
+}
+
+/* === base === */
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-m);
+  line-height: 1.5;
+}
+
+/* one focus ring for the whole site: designed, never removed (9.7) */
+:focus-visible {
+  outline: 0.2rem solid var(--color-accent);
+  outline-offset: 0.2rem;
+}
+
+.kop {
+  padding: var(--space-m) var(--space-l);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.naam {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m);
+}
+
+h1 {
+  font-size: var(--text-xxl);
+  line-height: 1.1;
+  margin-bottom: var(--space-s);
+}
+
+.lead {
+  color: var(--color-muted);
+  margin-bottom: var(--space-l);
+}
+
+/* === the form: one column, generous click targets === */
+form {
+  display: grid;
+  gap: var(--space-l);
+}
+
+fieldset {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-s);
+  font-weight: 700;
+}
+
+.veld {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: white;
+  color: var(--color-ink);
+}
+
+input[type="number"] {
+  max-width: 8rem;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+/* a radio button or checkbox with its label next to it */
+.keuze {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.keuze input {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+}
+
+.keuze label {
+  font-weight: 400;
+}
+
+/* === errors: only after the user has touched the field (9.6) === */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--color-fout);
+  border-width: 2px;
+}
+
+.veld:has(:user-invalid) > label {
+  color: var(--color-fout);
+}
+
+.veld:has(:user-invalid) > label::after {
+  content: " (kijk dit veld na)";      /* decoration only: the browser itself announces the real message */
+  font-weight: 400;
+}
+
+/* === the button === */
+button {
+  justify-self: start;
+  padding: var(--space-s) var(--space-l);
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--duur) var(--curve), transform var(--duur) var(--curve);
+}
+
+button:focus-visible {
+  background-color: var(--color-accent-donker);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  button:hover {
+    background-color: var(--color-accent-donker);
+  }
+}
+
+a {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+footer {
+  padding: var(--space-m) var(--space-l);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

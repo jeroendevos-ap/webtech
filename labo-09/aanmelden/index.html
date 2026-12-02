@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo 9 - Filmhuis Dok: aanmelden</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <!-- Do not change this file. Write your CSS in css/stijl.css.
+       Three screenshots: 400 px wide; 1280 px wide; and 1280 px wide after a wrong e-mail address and a
+       password that is too short. The two messages with the class "fout" are hidden until the user has
+       filled in their field wrongly (9.6): the browser decides when, your CSS decides what it looks like.
+       Mobile first (6.3): on a phone the panel fills the window; from 50rem it is a card in the middle. -->
+  <main class="paneel">
+    <p class="merk">Filmhuis Dok</p>
+    <nav aria-label="Account">
+      <ul class="tabs">
+        <li><a href="#aanmelden" aria-current="page">Aanmelden</a></li>
+        <li><a href="#registreren">Registreren</a></li>
+      </ul>
+    </nav>
+    <form action="#" method="post">
+      <div class="veld">
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+        <p class="fout">Vul een volledig e-mailadres in, bijvoorbeeld naam@voorbeeld.be.</p>
+      </div>
+      <div class="veld">
+        <label for="wachtwoord">Wachtwoord</label>
+        <input type="password" id="wachtwoord" name="wachtwoord" required minlength="8" autocomplete="current-password">
+        <p class="fout">Je wachtwoord telt minstens acht tekens.</p>
+      </div>
+      <div class="keuze">
+        <input type="checkbox" id="blijven" name="blijven" value="ja" checked>
+        <label for="blijven">Aangemeld blijven op dit toestel</label>
+      </div>
+      <button>Meld je aan</button>
+    </form>
+    <p class="vergeten"><a href="#vergeten">Wachtwoord vergeten?</a></p>
+  </main>
+</body>
+</html>
